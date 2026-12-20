@@ -42,7 +42,7 @@ h1 {
     margin-bottom: 15px;
 }
 
-#reset-btn {
+#reset-btn, #mode-btn, #difficulty-btn {
     background: linear-gradient(45deg, #ff6b6b, #ee5a24);
     color: white;
     border: none;
@@ -55,7 +55,7 @@ h1 {
     box-shadow: 0 4px 15px rgba(238, 90, 36, 0.3);
 }
 
-#reset-btn:hover {
+#reset-btn:hover, #mode-btn:hover, #difficulty-btn:hover {
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(238, 90, 36, 0.4);
 }
@@ -168,4 +168,14 @@ h1 {
         flex-direction: row;
         justify-content: space-between;
     }
+}
+
+/* Botões de modo e dificuldade, no mesmo estilo do botão de reiniciar */
+#mode-btn, #difficulty-btn {
+    margin-top: 10px;
+}
+
+.cell:focus-visible {
+    outline: 3px solid #667eea;
+    outline-offset: 2px;
 }
