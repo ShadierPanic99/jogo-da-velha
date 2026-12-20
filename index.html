@@ -12,31 +12,54 @@
         <div class="game-info">
             <p id="status">Vez do jogador X</p>
             <button id="reset-btn">Reiniciar Jogo</button>
+            <button id="mode-btn">Modo: 2 jogadores</button>
+            <button id="difficulty-btn" hidden>Dificuldade: Difícil</button>
+        </div>
+        <div class="players">
+            <label class="player-field">
+                <span>Nome do X</span>
+                <input id="name-x" type="text" maxlength="20" placeholder="Jogador X" autocomplete="off">
+            </label>
+            <label class="player-field">
+                <span>Nome do O</span>
+                <input id="name-o" type="text" maxlength="20" placeholder="Jogador O" autocomplete="off">
+            </label>
         </div>
         <div class="game-board" id="game-board">
-            <div class="cell" data-index="0"></div>
-            <div class="cell" data-index="1"></div>
-            <div class="cell" data-index="2"></div>
-            <div class="cell" data-index="3"></div>
-            <div class="cell" data-index="4"></div>
-            <div class="cell" data-index="5"></div>
-            <div class="cell" data-index="6"></div>
-            <div class="cell" data-index="7"></div>
-            <div class="cell" data-index="8"></div>
+            <div class="cell" data-index="0" role="button" tabindex="0" aria-label="Casa 1, vazia"></div>
+            <div class="cell" data-index="1" role="button" tabindex="0" aria-label="Casa 2, vazia"></div>
+            <div class="cell" data-index="2" role="button" tabindex="0" aria-label="Casa 3, vazia"></div>
+            <div class="cell" data-index="3" role="button" tabindex="0" aria-label="Casa 4, vazia"></div>
+            <div class="cell" data-index="4" role="button" tabindex="0" aria-label="Casa 5, vazia"></div>
+            <div class="cell" data-index="5" role="button" tabindex="0" aria-label="Casa 6, vazia"></div>
+            <div class="cell" data-index="6" role="button" tabindex="0" aria-label="Casa 7, vazia"></div>
+            <div class="cell" data-index="7" role="button" tabindex="0" aria-label="Casa 8, vazia"></div>
+            <div class="cell" data-index="8" role="button" tabindex="0" aria-label="Casa 9, vazia"></div>
         </div>
         <div class="score">
             <div class="score-item">
-                <span>Jogador X:</span>
+                <span id="score-x-label">Jogador X:</span>
                 <span id="score-x">0</span>
             </div>
             <div class="score-item">
-                <span>Jogador O:</span>
+                <span id="score-o-label">Jogador O:</span>
                 <span id="score-o">0</span>
             </div>
             <div class="score-item">
                 <span>Empates:</span>
                 <span id="score-draw">0</span>
             </div>
+        </div>
+        <div class="history">
+            <h2>Histórico neste aparelho</h2>
+            <table class="history-table">
+                <thead>
+                    <tr><th>Jogador</th><th>Vitórias</th><th>Empates</th><th>Derrotas</th></tr>
+                </thead>
+                <tbody id="history-body"></tbody>
+            </table>
+            <p id="history-empty">Nenhuma partida registrada ainda. Jogue uma partida para estrear o histórico!</p>
+            <button id="clear-history-btn">Zerar histórico</button>
         </div>
     </div>
     <script src="script.js"></script>
