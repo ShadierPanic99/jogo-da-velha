@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shadierpanic99.github.io/jogo-da-velha/sitemap.xml
