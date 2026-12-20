@@ -31,6 +31,21 @@ no próprio aparelho, sons e destaque animado da linha vencedora.
 O placar (vitórias do X, vitórias do O e empates) fica guardado entre uma
 partida e outra, até você zerar.
 
+## Fim de partida
+
+Quando a partida termina (vitória ou empate), sobe um painel com o
+resultado e o placar da sessão, com dois botões:
+
+- **Jogar de novo** — limpa o tabuleiro e começa outra partida, **continuando
+  a contabilizar** o placar da sessão e o histórico.
+- **Encerrar partida** — mostra o resumo final da sessão (quem foi o campeão
+  ou se empatou), **zera o placar da sessão** pra próxima e deixa o
+  tabuleiro limpo. O histórico salvo no aparelho **não** é apagado.
+
+Apertar **Esc** só fecha o painel, mantendo o tabuleiro final visível
+(depois é só usar o botão **Reiniciar Jogo**). Com o painel aberto, as
+teclas 1–9 e R não jogam.
+
 ## Nomes e histórico
 
 - Escreva o nome de quem é o **X** e de quem é o **O** nos campos acima do

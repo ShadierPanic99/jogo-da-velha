@@ -42,7 +42,7 @@ h1 {
     margin-bottom: 15px;
 }
 
-#reset-btn, #mode-btn, #difficulty-btn, #clear-history-btn {
+#reset-btn, #mode-btn, #difficulty-btn, #clear-history-btn, #play-again-btn, #end-session-btn {
     background: linear-gradient(45deg, #ff6b6b, #ee5a24);
     color: white;
     border: none;
@@ -55,7 +55,7 @@ h1 {
     box-shadow: 0 4px 15px rgba(238, 90, 36, 0.3);
 }
 
-#reset-btn:hover, #mode-btn:hover, #difficulty-btn:hover, #clear-history-btn:hover {
+#reset-btn:hover, #mode-btn:hover, #difficulty-btn:hover, #clear-history-btn:hover, #play-again-btn:hover, #end-session-btn:hover {
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(238, 90, 36, 0.4);
 }
@@ -288,4 +288,50 @@ h1 {
     .history {
         padding: 12px;
     }
+}
+
+/* Painel de fim de partida */
+.end-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(45, 55, 72, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.end-overlay[hidden] {
+    display: none;
+}
+
+.end-panel {
+    background: white;
+    border-radius: 20px;
+    padding: 25px 20px;
+    max-width: 340px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    animation: end-panel-in 0.25s ease;
+}
+
+@keyframes end-panel-in {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+#end-title {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #2d3748;
+    margin-bottom: 10px;
+}
+
+#end-score {
+    color: #4a5568;
+    font-weight: bold;
+    margin-bottom: 20px;
+    line-height: 1.5;
 }

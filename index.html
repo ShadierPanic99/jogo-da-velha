@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jogo da Velha</title>
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
     <div class="container">
@@ -38,6 +38,17 @@
             <div class="cell" data-index="7" role="button" tabindex="0" aria-label="Casa 8, vazia"></div>
             <div class="cell" data-index="8" role="button" tabindex="0" aria-label="Casa 9, vazia"></div>
         </div>
+
+        <div id="end-overlay" class="end-overlay" hidden>
+            <div class="end-panel" role="dialog" aria-modal="true" aria-labelledby="end-title">
+                <p id="end-title" aria-live="polite"></p>
+                <p id="end-score"></p>
+                <div class="buttons">
+                    <button type="button" id="play-again-btn">Jogar de novo</button>
+                    <button type="button" id="end-session-btn">Encerrar partida</button>
+                </div>
+            </div>
+        </div>
         <div class="score">
             <div class="score-item">
                 <span id="score-x-label">Jogador X:</span>
@@ -64,6 +75,6 @@
             <button id="clear-history-btn">Zerar histórico</button>
         </div>
     </div>
-    <script src="script.js?v=4"></script>
+    <script src="script.js?v=5"></script>
 </body>
 </html>

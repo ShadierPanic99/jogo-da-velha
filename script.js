@@ -170,6 +170,21 @@ class JogoDaVelha {
         this.renderHistorico();
         this.atualizarRotulos();
         
+        // Painel de fim de partida (Jogar de novo / Encerrar partida)
+        this.endOverlay = document.getElementById('end-overlay');
+        this.endTitle = document.getElementById('end-title');
+        this.endScore = document.getElementById('end-score');
+        this.playAgainButton = document.getElementById('play-again-btn');
+        this.endSessionButton = document.getElementById('end-session-btn');
+        this.painelAberto = false;
+        this.playAgainButton.addEventListener('click', () => this.jogarDeNovo());
+        this.endSessionButton.addEventListener('click', () => this.encerrarPartida());
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && this.painelAberto) {
+                this.fecharPainel(); // só fecha; tabuleiro final continua visível
+            }
+        });
+        
         // Acessibilidade: Enter ou Espaço joga na célula focada
         this.cells.forEach(cell => {
             cell.addEventListener('keydown', (event) => {
@@ -188,7 +203,7 @@ class JogoDaVelha {
         const cell = event.target;
         const index = parseInt(cell.getAttribute('data-index'));
         
-        if (this.board[index] !== '' || !this.gameActive) {
+        if (this.painelAberto || this.board[index] !== '' || !this.gameActive) {
             return;
         }
         
@@ -213,12 +228,14 @@ class JogoDaVelha {
             this.score[this.currentPlayer.toLowerCase()]++;
             this.updateScore();
             this.celebrateWin();
+            this.mostrarFimDeJogo(this.currentPlayer);
         } else if (this.checkDraw()) {
             this.gameActive = false;
             this.statusElement.textContent = 'Empate!';
             this.registrarResultado('empate');
             this.score.draw++;
             this.updateScore();
+            this.mostrarFimDeJogo('empate');
         } else {
             this.currentPlayer = this.currentPlayer === 'X' ? 'O' : 'X';
             this.updateStatus();
@@ -281,6 +298,7 @@ class JogoDaVelha {
     }
     
     resetGame() {
+        this.fecharPainel();
         this.rodada++;
         this.board = ['', '', '', '', '', '', '', '', ''];
         this.currentPlayer = 'X';
@@ -301,6 +319,61 @@ class JogoDaVelha {
         this.updateScore();
     }
     
+
+    // --- Painel de fim de partida ---
+    resumoPlacar() {
+        return `${this.nomeJogador('X')} ${this.score.x} × ${this.score.o} ${this.nomeJogador('O')} · Empates: ${this.score.draw}`;
+    }
+    
+    mostrarFimDeJogo(resultado) {
+        const rodada = this.rodada;
+        // Pausinha pra ver a linha vencedora antes do painel subir
+        setTimeout(() => {
+            if (rodada !== this.rodada || this.gameActive) return;
+            this.endTitle.textContent = resultado === 'empate'
+                ? '🤝 Empate!'
+                : `🏆 ${this.nomeJogador(resultado)} venceu!`;
+            this.endScore.textContent = `Placar: ${this.resumoPlacar()}`;
+            this.playAgainButton.textContent = 'Jogar de novo';
+            this.endSessionButton.hidden = false;
+            this.abrirPainel();
+        }, 600);
+    }
+    
+    abrirPainel() {
+        this.painelAberto = true;
+        this.endOverlay.hidden = false;
+        this.playAgainButton.focus();
+    }
+    
+    fecharPainel() {
+        this.painelAberto = false;
+        if (this.endOverlay) this.endOverlay.hidden = true;
+    }
+    
+    // Nova partida mantendo placar da sessão e histórico
+    jogarDeNovo() {
+        this.fecharPainel();
+        if (!this.gameActive) this.resetGame();
+    }
+    
+    // Encerra a sessão: mostra o campeão, zera o placar da sessão
+    // (o histórico salvo no aparelho continua) e deixa o tabuleiro limpo
+    encerrarPartida() {
+        const { x, o } = this.score;
+        const resumo = this.resumoPlacar();
+        const titulo = x === o
+            ? '🤝 Sessão empatada!'
+            : `🏆 ${this.nomeJogador(x > o ? 'X' : 'O')} campeão da sessão!`;
+        this.resetScore();
+        this.resetGame(); // limpa o tabuleiro (e fecha o painel)
+        this.endTitle.textContent = titulo;
+        this.endScore.textContent = `Placar final: ${resumo}. Placar da sessão zerado — histórico salvo continua.`;
+        this.playAgainButton.textContent = 'Começar nova sessão';
+        this.endSessionButton.hidden = true;
+        this.abrirPainel();
+    }
+
     computerMove() {
         if (!this.gameActive || this.currentPlayer !== 'O') return;
         const index = jogadaDoComputador([...this.board], this.dificuldade);
@@ -509,6 +582,10 @@ document.addEventListener('DOMContentLoaded', function() {
 document.addEventListener('keydown', function(event) {
     if (event.target && (event.target.tagName === 'INPUT' || event.target.tagName === 'TEXTAREA')) {
         return; // digitando o nome, as teclas são do campo, não do jogo
+    }
+    const overlay = document.getElementById('end-overlay');
+    if (overlay && !overlay.hidden) {
+        return; // painel de fim de partida aberto: só Esc/Enter nos botões
     }
     const keyMap = {
         '1': 0, '2': 1, '3': 2,
