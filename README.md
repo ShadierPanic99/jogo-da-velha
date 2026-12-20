@@ -76,3 +76,12 @@ teclas 1–9 e R não jogam.
 
 Não precisa instalar nada: baixe os arquivos (`index.html`, `script.js` e
 `style.css`) e abra o `index.html` no navegador.
+
+## Instalar como aplicativo (PWA)
+
+O jogo é um PWA: dá pra instalar no celular e jogar offline, sem passar por loja de aplicativos.
+
+- **Android (Chrome):** abra o site, toque nos três pontinhos e escolha **Instalar app** (ou **Adicionar à tela inicial**).
+- **iPhone (Safari):** abra o site, toque em **Compartilhar** e depois em **Adicionar à Tela de Início**.
+
+Depois de instalado, ele abre em tela cheia, com ícone próprio, e funciona sem internet. O histórico continua salvo no aparelho.

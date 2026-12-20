@@ -35,7 +35,14 @@
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
     }
     </script>
-    <link rel="stylesheet" href="style.css?v=6">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#667eea">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Jogo da Velha">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
     <div class="container">
@@ -111,6 +118,15 @@
             <p>Coloque seu nome, toque numa casa para marcar o X e tente completar uma linha, coluna ou diagonal antes do adversário. O placar da sessão e o histórico de vitórias, empates e derrotas ficam salvos neste aparelho, então a rivalidade continua na próxima visita. Boa partida!</p>
         </section>
     </div>
-    <script src="script.js?v=6"></script>
+    <script src="script.js?v=7"></script>
+    <script>
+        // PWA: registra o service worker pra poder instalar e jogar offline.
+        // Se falhar (navegador antigo etc.), o jogo continua normal no navegador.
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').catch(() => {});
+            });
+        }
+    </script>
 </body>
 </html>

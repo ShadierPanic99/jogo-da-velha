@@ -1,0 +1,30 @@
+{
+  "name": "Jogo da Velha Online",
+  "short_name": "Jogo da Velha",
+  "description": "Jogo da velha online grátis: contra o computador em 3 dificuldades ou com um amigo no mesmo aparelho. Placar com nomes e histórico salvos.",
+  "lang": "pt-BR",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#667eea",
+  "background_color": "#764ba2",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
