@@ -4,16 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jogo da Velha</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
     <div class="container">
         <h1>Jogo da Velha</h1>
         <div class="game-info">
             <p id="status">Vez do jogador X</p>
-            <button id="reset-btn">Reiniciar Jogo</button>
-            <button id="mode-btn">Modo: 2 jogadores</button>
-            <button id="difficulty-btn" hidden>Dificuldade: Difícil</button>
+            <div class="buttons">
+                <button type="button" id="reset-btn">Reiniciar Jogo</button>
+                <button type="button" id="mode-btn">Modo: 2 jogadores</button>
+                <button type="button" id="difficulty-btn" hidden>Dificuldade: Difícil</button>
+            </div>
         </div>
         <div class="players">
             <label class="player-field">
@@ -62,6 +64,6 @@
             <button id="clear-history-btn">Zerar histórico</button>
         </div>
     </div>
-    <script src="script.js"></script>
+    <script src="script.js?v=3"></script>
 </body>
 </html>

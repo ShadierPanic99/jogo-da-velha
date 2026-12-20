@@ -170,9 +170,13 @@ h1 {
     }
 }
 
-/* Botões de modo e dificuldade, no mesmo estilo do botão de reiniciar */
-#mode-btn, #difficulty-btn {
-    margin-top: 10px;
+/* Botões alinhados, todos com o mesmo visual do botão de reiniciar */
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
 }
 
 .cell:focus-visible {
