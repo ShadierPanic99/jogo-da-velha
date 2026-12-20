@@ -434,9 +434,10 @@ class JogoDaVelha {
         jogadores.forEach(jogador => {
             const linha = document.createElement('tr');
             // textContent (nunca innerHTML) pra nome com HTML não virar código
-            [jogador.nome, jogador.vitorias, jogador.empates, jogador.derrotas].forEach(valor => {
+            [jogador.nome, jogador.vitorias, jogador.empates, jogador.derrotas].forEach((valor, i) => {
                 const celula = document.createElement('td');
                 celula.textContent = valor;
+                if (i === 0) celula.title = jogador.nome; // nome inteiro ao passar o dedo/mouse, mesmo truncado
                 linha.appendChild(celula);
             });
             this.historyBody.appendChild(linha);

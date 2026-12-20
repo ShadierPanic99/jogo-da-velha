@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jogo da Velha</title>
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
     <div class="container">
@@ -56,7 +56,7 @@
             <h2>Histórico neste aparelho</h2>
             <table class="history-table">
                 <thead>
-                    <tr><th>Jogador</th><th>Vitórias</th><th>Empates</th><th>Derrotas</th></tr>
+                    <tr><th scope="col">Jogador</th><th scope="col" title="Vitórias" aria-label="Vitórias">V</th><th scope="col" title="Empates" aria-label="Empates">E</th><th scope="col" title="Derrotas" aria-label="Derrotas">D</th></tr>
                 </thead>
                 <tbody id="history-body"></tbody>
             </table>
@@ -64,6 +64,6 @@
             <button id="clear-history-btn">Zerar histórico</button>
         </div>
     </div>
-    <script src="script.js?v=3"></script>
+    <script src="script.js?v=4"></script>
 </body>
 </html>

@@ -239,17 +239,28 @@ h1 {
     width: 100%;
     border-collapse: collapse;
     font-size: 0.95em;
+    table-layout: fixed;
 }
 
 .history-table th, .history-table td {
     padding: 6px 4px;
     border-bottom: 1px solid #e2e8f0;
     color: #2d3748;
+    text-align: center;
+}
+
+/* Colunas V/E/D estreitas; o resto do espaço fica pro nome */
+.history-table th:not(:first-child), .history-table td:not(:first-child) {
+    width: 40px;
 }
 
 .history-table th:first-child, .history-table td:first-child {
     text-align: left;
-    word-break: break-word;
+    word-break: normal;
+    overflow-wrap: normal;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 #history-empty {
@@ -267,5 +278,14 @@ h1 {
 @media (max-width: 480px) {
     .players {
         flex-direction: column;
+    }
+
+    /* Mais espaço pro conteúdo (e pra tabela do histórico) no celular */
+    .container {
+        padding: 20px;
+    }
+
+    .history {
+        padding: 12px;
     }
 }
