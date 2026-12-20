@@ -15,6 +15,16 @@
             <button id="mode-btn">Modo: 2 jogadores</button>
             <button id="difficulty-btn" hidden>Dificuldade: Difícil</button>
         </div>
+        <div class="players">
+            <label class="player-field">
+                <span>Nome do X</span>
+                <input id="name-x" type="text" maxlength="20" placeholder="Jogador X" autocomplete="off">
+            </label>
+            <label class="player-field">
+                <span>Nome do O</span>
+                <input id="name-o" type="text" maxlength="20" placeholder="Jogador O" autocomplete="off">
+            </label>
+        </div>
         <div class="game-board" id="game-board">
             <div class="cell" data-index="0" role="button" tabindex="0" aria-label="Casa 1, vazia"></div>
             <div class="cell" data-index="1" role="button" tabindex="0" aria-label="Casa 2, vazia"></div>
@@ -28,17 +38,28 @@
         </div>
         <div class="score">
             <div class="score-item">
-                <span>Jogador X:</span>
+                <span id="score-x-label">Jogador X:</span>
                 <span id="score-x">0</span>
             </div>
             <div class="score-item">
-                <span>Jogador O:</span>
+                <span id="score-o-label">Jogador O:</span>
                 <span id="score-o">0</span>
             </div>
             <div class="score-item">
                 <span>Empates:</span>
                 <span id="score-draw">0</span>
             </div>
+        </div>
+        <div class="history">
+            <h2>Histórico neste aparelho</h2>
+            <table class="history-table">
+                <thead>
+                    <tr><th>Jogador</th><th>Vitórias</th><th>Empates</th><th>Derrotas</th></tr>
+                </thead>
+                <tbody id="history-body"></tbody>
+            </table>
+            <p id="history-empty">Nenhuma partida registrada ainda. Jogue uma partida para estrear o histórico!</p>
+            <button id="clear-history-btn">Zerar histórico</button>
         </div>
     </div>
     <script src="script.js"></script>

@@ -145,6 +145,31 @@ class JogoDaVelha {
         this.difficultyButton = document.getElementById('difficulty-btn');
         this.difficultyButton.addEventListener('click', this.toggleDifficulty.bind(this));
         
+        // Nomes dos jogadores e histórico salvo neste aparelho (localStorage)
+        this.nameXInput = document.getElementById('name-x');
+        this.nameOInput = document.getElementById('name-o');
+        this.scoreXLabel = document.getElementById('score-x-label');
+        this.scoreOLabel = document.getElementById('score-o-label');
+        this.historyBody = document.getElementById('history-body');
+        this.historyEmpty = document.getElementById('history-empty');
+        this.clearHistoryButton = document.getElementById('clear-history-btn');
+        
+        this.carregarNomes();
+        [this.nameXInput, this.nameOInput].forEach(input => {
+            input.addEventListener('input', () => {
+                this.salvarNomes();
+                this.atualizarRotulos();
+                this.updateStatus();
+            });
+        });
+        this.clearHistoryButton.addEventListener('click', () => {
+            if (confirm('Deseja zerar o histórico salvo neste aparelho? O placar da sessão continua.')) {
+                this.zerarHistorico();
+            }
+        });
+        this.renderHistorico();
+        this.atualizarRotulos();
+        
         // Acessibilidade: Enter ou Espaço joga na célula focada
         this.cells.forEach(cell => {
             cell.addEventListener('keydown', (event) => {
@@ -183,13 +208,15 @@ class JogoDaVelha {
         if (this.checkWinner()) {
             this.gameActive = false;
             this.highlightWinningCells();
-            this.statusElement.textContent = `Jogador ${this.currentPlayer} venceu!`;
+            this.statusElement.textContent = `${this.nomeJogador(this.currentPlayer)} venceu!`;
+            this.registrarResultado(this.currentPlayer);
             this.score[this.currentPlayer.toLowerCase()]++;
             this.updateScore();
             this.celebrateWin();
         } else if (this.checkDraw()) {
             this.gameActive = false;
             this.statusElement.textContent = 'Empate!';
+            this.registrarResultado('empate');
             this.score.draw++;
             this.updateScore();
         } else {
@@ -243,7 +270,7 @@ class JogoDaVelha {
     
     updateStatus() {
         if (this.gameActive) {
-            this.statusElement.textContent = `Vez do jogador ${this.currentPlayer}`;
+            this.statusElement.textContent = `Vez de ${this.nomeJogador(this.currentPlayer)} (${this.currentPlayer})`;
         }
     }
     
@@ -286,6 +313,15 @@ class JogoDaVelha {
             ? 'Modo: contra o computador'
             : 'Modo: 2 jogadores';
         this.difficultyButton.hidden = !this.modoComputador;
+        if (this.modoComputador) {
+            this.nomeOSalvo = this.nameOInput.value;
+            this.nameOInput.value = 'Computador';
+            this.nameOInput.disabled = true;
+        } else {
+            this.nameOInput.value = this.nomeOSalvo || '';
+            this.nameOInput.disabled = false;
+        }
+        this.atualizarRotulos();
         this.resetGame();
     }
     
@@ -296,6 +332,123 @@ class JogoDaVelha {
         this.dificuldade = niveis[proximo];
         this.difficultyButton.textContent = `Dificuldade: ${rotulos[this.dificuldade]}`;
         this.resetGame();
+    }
+    // --- Nomes e histórico salvo no aparelho (localStorage) ---
+    // Chaves próprias do jogo, pra não misturar com outros sites/apps.
+    static CHAVE_HISTORICO = 'jogo-da-velha:historico';
+    static CHAVE_NOMES = 'jogo-da-velha:nomes';
+    
+    // Nome exibido de cada símbolo. Vazio vira "Jogador X"/"Jogador O".
+    // Se os dois nomes forem iguais, o O ganha " (O)" pra não misturar
+    // os registros dos dois no histórico.
+    nomeJogador(simbolo) {
+        if (simbolo === 'O' && this.modoComputador) return 'Computador';
+        const digitado = (simbolo === 'X' ? this.nameXInput.value : this.nameOInput.value).trim();
+        const nome = digitado || `Jogador ${simbolo}`;
+        if (simbolo === 'O') {
+            const nomeX = this.nameXInput.value.trim() || 'Jogador X';
+            if (this.chaveNome(nome) === this.chaveNome(nomeX)) return `${nome} (O)`;
+        }
+        return nome;
+    }
+    
+    // "Jorge", "jorge" e "  Jorge  " são o mesmo jogador no histórico.
+    chaveNome(nome) {
+        return nome.trim().toLowerCase();
+    }
+    
+    atualizarRotulos() {
+        this.scoreXLabel.textContent = `${this.nomeJogador('X')}:`;
+        this.scoreOLabel.textContent = `${this.nomeJogador('O')}:`;
+    }
+    
+    lerStorage(chave) {
+        try {
+            const bruto = localStorage.getItem(chave);
+            return bruto ? JSON.parse(bruto) : null;
+        } catch (e) {
+            return null; // navegador sem localStorage ou dado corrompido
+        }
+    }
+    
+    gravarStorage(chave, valor) {
+        try {
+            localStorage.setItem(chave, JSON.stringify(valor));
+        } catch (e) {
+            // sem espaço ou sem permissão: o jogo continua, só não salva
+        }
+    }
+    
+    carregarNomes() {
+        const nomes = this.lerStorage(JogoDaVelha.CHAVE_NOMES);
+        if (nomes) {
+            this.nameXInput.value = nomes.x || '';
+            this.nameOInput.value = nomes.o || '';
+        }
+    }
+    
+    salvarNomes() {
+        // No modo computador o campo do O mostra "Computador"; guarda o
+        // nome humano que estava lá antes, pra ele voltar ao trocar o modo.
+        const nomeO = this.modoComputador ? (this.nomeOSalvo || '') : this.nameOInput.value;
+        this.gravarStorage(JogoDaVelha.CHAVE_NOMES, { x: this.nameXInput.value, o: nomeO });
+    }
+    
+    carregarHistorico() {
+        const historico = this.lerStorage(JogoDaVelha.CHAVE_HISTORICO);
+        return (historico && typeof historico === 'object') ? historico : {};
+    }
+    
+    // Registra o fim da partida pros dois nomes (inclusive o Computador,
+    // pra tabela ficar completa). vencedor: 'X', 'O' ou 'empate'.
+    registrarResultado(vencedor) {
+        const historico = this.carregarHistorico();
+        const garantir = (nome) => {
+            const chave = this.chaveNome(nome);
+            if (!historico[chave]) {
+                historico[chave] = { nome, vitorias: 0, empates: 0, derrotas: 0 };
+            }
+            historico[chave].nome = nome; // exibe como digitado da última vez
+            return historico[chave];
+        };
+        const registroX = garantir(this.nomeJogador('X'));
+        const registroO = garantir(this.nomeJogador('O'));
+        if (vencedor === 'empate') {
+            registroX.empates++;
+            registroO.empates++;
+        } else if (vencedor === 'X') {
+            registroX.vitorias++;
+            registroO.derrotas++;
+        } else {
+            registroO.vitorias++;
+            registroX.derrotas++;
+        }
+        this.gravarStorage(JogoDaVelha.CHAVE_HISTORICO, historico);
+        this.renderHistorico();
+    }
+    
+    renderHistorico() {
+        const jogadores = Object.values(this.carregarHistorico())
+            .sort((a, b) => b.vitorias - a.vitorias || a.derrotas - b.derrotas || a.nome.localeCompare(b.nome));
+        this.historyBody.textContent = '';
+        jogadores.forEach(jogador => {
+            const linha = document.createElement('tr');
+            // textContent (nunca innerHTML) pra nome com HTML não virar código
+            [jogador.nome, jogador.vitorias, jogador.empates, jogador.derrotas].forEach(valor => {
+                const celula = document.createElement('td');
+                celula.textContent = valor;
+                linha.appendChild(celula);
+            });
+            this.historyBody.appendChild(linha);
+        });
+        this.historyEmpty.hidden = jogadores.length > 0;
+    }
+    
+    zerarHistorico() {
+        try {
+            localStorage.removeItem(JogoDaVelha.CHAVE_HISTORICO);
+        } catch (e) { /* sem localStorage, nada a limpar */ }
+        this.renderHistorico();
     }
 }
 
@@ -353,6 +506,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // Adiciona suporte a teclado
 document.addEventListener('keydown', function(event) {
+    if (event.target && (event.target.tagName === 'INPUT' || event.target.tagName === 'TEXTAREA')) {
+        return; // digitando o nome, as teclas são do campo, não do jogo
+    }
     const keyMap = {
         '1': 0, '2': 1, '3': 2,
         '4': 3, '5': 4, '6': 5,

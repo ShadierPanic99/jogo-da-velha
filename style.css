@@ -42,7 +42,7 @@ h1 {
     margin-bottom: 15px;
 }
 
-#reset-btn, #mode-btn, #difficulty-btn {
+#reset-btn, #mode-btn, #difficulty-btn, #clear-history-btn {
     background: linear-gradient(45deg, #ff6b6b, #ee5a24);
     color: white;
     border: none;
@@ -55,7 +55,7 @@ h1 {
     box-shadow: 0 4px 15px rgba(238, 90, 36, 0.3);
 }
 
-#reset-btn:hover, #mode-btn:hover, #difficulty-btn:hover {
+#reset-btn:hover, #mode-btn:hover, #difficulty-btn:hover, #clear-history-btn:hover {
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(238, 90, 36, 0.4);
 }
@@ -178,4 +178,90 @@ h1 {
 .cell:focus-visible {
     outline: 3px solid #667eea;
     outline-offset: 2px;
+}
+
+/* Nomes dos jogadores e histórico salvo no aparelho */
+.players {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.player-field {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 0.9em;
+    font-weight: bold;
+    color: #4a5568;
+    text-align: left;
+}
+
+.player-field input {
+    width: 100%;
+    padding: 9px 12px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    background: #f7fafc;
+    font-size: 1em;
+    color: #2d3748;
+}
+
+.player-field input:focus {
+    outline: 3px solid #667eea;
+    outline-offset: 1px;
+}
+
+.player-field input:disabled {
+    opacity: 0.6;
+}
+
+.history {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f7fafc;
+    border-radius: 15px;
+    border: 2px solid #e2e8f0;
+}
+
+.history h2 {
+    font-size: 1.1em;
+    color: #4a5568;
+    margin-bottom: 10px;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95em;
+}
+
+.history-table th, .history-table td {
+    padding: 6px 4px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #2d3748;
+}
+
+.history-table th:first-child, .history-table td:first-child {
+    text-align: left;
+    word-break: break-word;
+}
+
+#history-empty {
+    color: #4a5568;
+    font-size: 0.95em;
+    margin: 5px 0;
+}
+
+#clear-history-btn {
+    margin-top: 12px;
+    padding: 8px 16px;
+    font-size: 0.9em;
+}
+
+@media (max-width: 480px) {
+    .players {
+        flex-direction: column;
+    }
 }
